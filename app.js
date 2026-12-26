@@ -102,13 +102,13 @@ function renderModules() {
       card.innerHTML = `
         <div class="number" aria-hidden="true">${done ? "✓" : m.number}</div>
         <div>
-          <span class="badge ${done ? "done" : ""}">${done ? "Concluído" : (m.number === 1 ? "Aula completa disponível" : "Próximo módulo")}</span>
+          <span class="badge ${done ? "done" : ""}">${done ? "Concluído" : "Aula completa disponível"}</span>
           <h4>Módulo ${m.number} — ${m.title}</h4>
           <p><strong>Objetivo:</strong> ${m.objective}</p>
-          <p><strong>Exercício previsto:</strong> ${m.exercise}</p>
+          <p><strong>Projeto da semana:</strong> ${m.exercise}</p>
           <p><strong>Critério de conclusão:</strong> ${m.criterion}</p>
-          ${m.number === 1 ? '<p><a href="#aula-1">Abrir a Aula 1 completa</a></p>' : ""}
-          <button class="btn ${done ? "done-btn" : "primary"}" type="button" data-toggle="${m.number}">${done ? "Desmarcar conclusão" : "Marcar como concluído"}</button>
+          <button class="btn primary" type="button" data-open="${m.number}">Abrir módulo ${m.number}</button>
+          <button class="btn ${done ? "done-btn" : "ghost-dark"}" type="button" data-toggle="${m.number}">${done ? "Desmarcar conclusão" : "Marcar como concluído"}</button>
         </div>`;
       section.appendChild(card);
     });
@@ -139,12 +139,7 @@ document.getElementById("continueBtn").addEventListener("click", () => {
     document.getElementById("modulos").scrollIntoView({ behavior:"smooth" });
     return;
   }
-  if (next.number === 1) document.getElementById("aula-1").scrollIntoView({ behavior:"smooth" });
-  else {
-    searchInput.value = ""; phaseFilter.value = ""; statusFilter.value = "";
-    renderModules();
-    document.getElementById(`modulo-${next.number}`).scrollIntoView({ behavior:"smooth" });
-  }
+  openModule(next.number);
 });
 
 const quizForm = document.getElementById("quizForm");
@@ -187,6 +182,106 @@ checklist.addEventListener("change", event => {
   const i = Number(event.target.dataset.check);
   event.target.checked ? checks.add(i) : checks.delete(i);
   localStorage.setItem(CHECK_KEY, JSON.stringify([...checks]));
+});
+
+/* ---------- Leitor de módulos 2 a 26 ---------- */
+const CONTENT = window.COURSE_CONTENT || {};
+const MODULE_CHECK_KEY = "seguranca-digital-checklists-v1";
+let moduleChecks = JSON.parse(localStorage.getItem(MODULE_CHECK_KEY) || "{}");
+let currentModule = null;
+
+function esc(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function openModule(number) {
+  if (number === 1) {
+    document.getElementById("aula-1").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  const m = MODULES.find(x => x.number === number);
+  const c = CONTENT[number];
+  const leitor = document.getElementById("leitor");
+  const box = document.getElementById("leitorConteudo");
+  if (!m || !c) return;
+  currentModule = number;
+  const done = completed.has(number);
+  const savedChecks = new Set(moduleChecks[number] || []);
+  box.innerHTML = `
+    <p class="eyebrow dark">${PHASES[m.phase]} · Módulo ${m.number} de 26 · ${esc(c.duration)}</p>
+    <h2 id="leitor-titulo">Módulo ${m.number} — ${esc(m.title)}</h2>
+    <p><strong>Objetivo:</strong> ${esc(m.objective)}</p>
+    <p>${esc(c.intro)}</p>
+    ${c.sections.map(s => `<h3>${esc(s.h)}</h3>${s.body}`).join("")}
+    <h3>Prática guiada</h3>
+    <ol class="steps">${c.practice.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
+    <h3>Exercício: situações para responder</h3>
+    <form id="moduleQuizForm">
+      ${c.quiz.map((item, i) => `
+        <fieldset class="question">
+          <legend>${i + 1}. ${esc(item.q)}</legend>
+          ${item.options.map((option, j) => `<label><input type="radio" name="mq${i}" value="${j}"> ${esc(option)}</label>`).join("")}
+          <p class="feedback" id="mfeedback-${i}"></p>
+        </fieldset>`).join("")}
+    </form>
+    <button id="checkModuleQuizBtn" class="btn primary" type="button">Conferir respostas</button>
+    <p id="moduleQuizResult" class="result" aria-live="polite"></p>
+    <h3>Checklist do módulo</h3>
+    <div class="checklist" id="moduleChecklist">
+      ${c.checklist.map((text, i) => `<label><input type="checkbox" data-mcheck="${i}" ${savedChecks.has(i) ? "checked" : ""}> <span>${esc(text)}</span></label>`).join("")}
+    </div>
+    <h3>Projeto da semana</h3>
+    <p>${esc(c.project)}</p>
+    <h3>Critério de conclusão</h3>
+    <p>${esc(m.criterion)}</p>
+    <div class="lesson-nav">
+      <button class="btn ghost-dark" type="button" data-open="${number - 1}">← Módulo ${number - 1}</button>
+      <button class="btn primary" type="button" data-complete-module="${number}">${done ? "Módulo concluído ✓" : `Marcar Módulo ${number} como concluído`}</button>
+      ${number < 26 ? `<button class="btn ghost-dark" type="button" data-open="${number + 1}">Módulo ${number + 1} →</button>` : `<a class="btn ghost-dark" href="#modulos">Voltar aos módulos</a>`}
+    </div>`;
+  leitor.classList.remove("hidden");
+  leitor.scrollIntoView({ behavior: "smooth" });
+
+  document.getElementById("checkModuleQuizBtn").addEventListener("click", () => {
+    const form = document.getElementById("moduleQuizForm");
+    let score = 0, answered = 0;
+    c.quiz.forEach((item, i) => {
+      const chosen = form.querySelector(`input[name="mq${i}"]:checked`);
+      const feedback = document.getElementById(`mfeedback-${i}`);
+      if (!chosen) {
+        feedback.className = "feedback show no";
+        feedback.textContent = "Escolha uma resposta para esta situação.";
+        return;
+      }
+      answered++;
+      const ok = Number(chosen.value) === item.answer;
+      if (ok) score++;
+      feedback.className = `feedback show ${ok ? "ok" : "no"}`;
+      feedback.textContent = `${ok ? "✅ Certo." : "❌ Não é essa."} ${item.why}`;
+    });
+    document.getElementById("moduleQuizResult").textContent = answered < c.quiz.length
+      ? `Você respondeu ${answered} de ${c.quiz.length}. Complete todas para ver o resultado.`
+      : `Resultado: ${score} de ${c.quiz.length}. ${score >= Math.ceil(c.quiz.length * 0.8) ? "Ótimo! Você entendeu o módulo. 🎉" : "Releia as seções e tente de novo, sem pressa."}`;
+  });
+
+  document.getElementById("moduleChecklist").addEventListener("change", event => {
+    const i = Number(event.target.dataset.mcheck);
+    const set = new Set(moduleChecks[number] || []);
+    event.target.checked ? set.add(i) : set.delete(i);
+    moduleChecks[number] = [...set];
+    localStorage.setItem(MODULE_CHECK_KEY, JSON.stringify(moduleChecks));
+  });
+}
+
+document.addEventListener("click", event => {
+  const open = event.target.closest("[data-open]");
+  const completeModule = event.target.closest("[data-complete-module]");
+  if (open) openModule(Number(open.dataset.open));
+  if (completeModule) {
+    completed.add(Number(completeModule.dataset.completeModule));
+    saveProgress();
+    openModule(Number(completeModule.dataset.completeModule));
+  }
 });
 
 updateProgress();

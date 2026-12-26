@@ -4,9 +4,8 @@ Curso prático e público de segurança digital, em português, com 26 módulos 
 
 ## O que tem aqui
 
-- **Aula 1 completa:** “Reconhecer golpe antes de clicar”, com sinais de golpe, conferência de remetente e link, exemplos fictícios, exercício com respostas comentadas e checklist.
-- **Módulos 2 a 26:** tema, objetivo, exercício previsto e critério de conclusão de cada etapa. O conteúdo completo de cada módulo será adicionado conforme o avanço na trilha.
-- Progresso salvo no navegador (`localStorage`), busca e filtros por fase e situação.
+- **Todos os 26 módulos completos:** cada um com aula em seções, prática guiada passo a passo, exercício com respostas comentadas, checklist, projeto da semana e critério de conclusão.
+- Leitor de módulos com anterior/próximo, botão “Continuar de onde parei”, progresso e checklists salvos no navegador (`localStorage`), busca e filtros por fase e situação.
 - Site estático, sem dependências externas e sem cadastro.
 
 ## Fases

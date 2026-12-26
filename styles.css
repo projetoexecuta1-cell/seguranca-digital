@@ -18,3 +18,7 @@ main{padding:34px 0 60px}section{margin:34px 0}.rules,.lesson,.emergency{backgro
 .module h4{margin:2px 0 6px;font-size:1.15rem}.badge{display:inline-block;border-radius:999px;background:#eaf4fa;color:var(--deep);padding:3px 10px;font-size:.82rem;font-weight:800}.badge.done{background:#dff5e9;color:#0d6642}.module p{margin:7px 0}.module .btn{margin-top:10px;padding:10px 16px}.module .btn.done-btn{background:#dff5e9;color:#0d6642}
 footer{background:var(--deep);color:#fff;padding:28px 0}.hidden{display:none!important}
 @media(max-width:560px){.hero{padding-top:38px}.module{grid-template-columns:1fr}.number{width:46px;height:46px}.btn{width:100%;text-align:center}.hero-actions .btn{width:auto;flex:1}.progress-top{flex-direction:column;gap:2px}}
+.btn.ghost-dark{border:2px solid var(--deep);color:var(--deep);background:#fff}
+.steps li{margin:10px 0}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.lesson-nav .btn{flex:1;min-width:180px;text-align:center}
