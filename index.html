@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segurança Digital — Hacker do Bem</title>
+  <meta name="description" content="Curso prático de segurança digital em 26 módulos: reconhecer golpes, proteger contas e aparelhos, entender a internet e praticar testes apenas com autorização.">
+  <meta name="theme-color" content="#0b3d5c">
+  <meta property="og:title" content="Segurança Digital — Hacker do Bem">
+  <meta property="og:description" content="Trilha prática de 26 módulos para não cair em golpe, proteger suas contas e ajudar outras pessoas dentro da lei.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛡️%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Trilha prática · 26 módulos · cerca de 130 horas</p>
+      <h1>Segurança Digital<br><span>Hacker do Bem</span></h1>
+      <p class="lead">Aprenda a reconhecer golpes, proteger suas contas e aparelhos, entender como a internet funciona e ajudar outras pessoas — sempre dentro da lei.</p>
+      <div class="hero-actions">
+        <button id="continueBtn" class="btn primary" type="button">Continuar de onde parei</button>
+        <a class="btn ghost" href="#modulos">Ver os 26 módulos</a>
+      </div>
+      <section class="progress-card" aria-label="Seu progresso">
+        <div class="progress-top">
+          <strong id="progressText">0 de 26 módulos concluídos</strong>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="0" id="progressBarWrap">
+          <div id="progressBar"></div>
+        </div>
+        <p class="small">O progresso fica salvo neste navegador, neste aparelho. Não há cadastro e nenhuma senha é pedida aqui.</p>
+      </section>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="rules" aria-labelledby="regras-titulo">
+      <h2 id="regras-titulo">🛡️ Regras do hacker do bem</h2>
+      <ul>
+        <li><strong>Só teste no que é seu</strong> — seus aparelhos, suas contas e seus sites — ou com autorização clara de quem é dono.</li>
+        <li>Nunca invada, espione, roube senha ou acesse a conta de outra pessoa, mesmo “para ajudar”.</li>
+        <li>Nunca compartilhe senha, código de verificação ou código de Pix com ninguém.</li>
+        <li>Se achar uma falha no site de outra pessoa, não explore: avise o dono de forma educada.</li>
+        <li>Este curso ensina defesa e teste autorizado. Não ensina invasão, roubo de senhas nem espionagem.</li>
+      </ul>
+    </section>
+
+    <section id="aula-1" class="lesson" aria-labelledby="aula1-titulo">
+      <p class="eyebrow dark">Módulo 1 · Aula completa · 45 a 60 minutos</p>
+      <h2 id="aula1-titulo">Reconhecer golpe antes de clicar</h2>
+      <p><strong>Objetivo:</strong> ao terminar, você vai olhar para uma mensagem suspeita e dizer, com calma, quais truques o golpista está usando — antes de clicar, pagar ou passar qualquer código.</p>
+
+      <h3>1. Como o golpe funciona</h3>
+      <p>Quase todo golpe digital usa <strong>engenharia social</strong>: em vez de atacar o aparelho, o golpista ataca a pessoa. Ele tenta fazer você agir rápido, sem pensar. Os quatro truques mais comuns são:</p>
+      <div class="grid two">
+        <article class="mini"><h4>⏰ Pressa</h4><p>“Sua conta será bloqueada em 30 minutos!” A urgência impede você de conferir.</p></article>
+        <article class="mini"><h4>😨 Medo</h4><p>“Detectamos uma compra suspeita. Confirme agora.” O susto faz a pessoa obedecer.</p></article>
+        <article class="mini"><h4>🎁 Ganância</h4><p>“Você ganhou um prêmio, só pague a taxa de envio.” A vontade de ganhar cala a desconfiança.</p></article>
+        <article class="mini"><h4>👮 Autoridade falsa</h4><p>Foto de banco, polícia ou empresa conhecida para parecer oficial. Foto e nome qualquer um copia.</p></article>
+      </div>
+      <p class="callout"><strong>Regra de ouro:</strong> chegou pedido urgente de dinheiro, código ou clique? Pare, respire e confirme por outro canal — ligue para o número que você já conhece. Golpista vive de pressa.</p>
+
+      <h3>2. Confira o remetente</h3>
+      <ul>
+        <li>Foto e nome <strong>não provam nada</strong>: qualquer pessoa copia a foto de um banco ou de um familiar.</li>
+        <li>Confira o <strong>número ou endereço completo</strong>, dígito por dígito. Um número novo dizendo “troquei de celular” é sinal clássico de golpe.</li>
+        <li>Banco, WhatsApp e órgãos oficiais <strong>nunca pedem</strong> senha, código de verificação ou código de Pix por mensagem ou ligação.</li>
+        <li>Desconfie de erros de português, mensagens genéricas (“Prezado cliente”) e pedidos fora do normal.</li>
+      </ul>
+
+      <h3>3. Confira o link antes de clicar</h3>
+      <p>Leia o endereço <strong>letra por letra</strong>, principalmente a parte principal do domínio. Exemplos fictícios de estudo:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Endereço</th><th>Leitura</th></tr></thead>
+          <tbody>
+            <tr><td><code>https://www.exemplo.com.br</code></td><td>Formato comum de um site oficial fictício.</td></tr>
+            <tr><td><code>https://exemplo-seguro-login.xyz</code></td><td>Imitação: palavras extras e final estranho.</td></tr>
+            <tr><td><code>https://exemp1o.com.br</code></td><td>Troca de letra por número: o “l” virou “1”.</td></tr>
+            <tr><td><code>https://exemplo.com.br.pagina-falsa.net</code></td><td>O nome conhecido está no começo, mas o domínio real é outro.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O cadeado <strong>HTTPS</strong> só mostra que a conexão é criptografada. Ele <strong>não garante</strong> que o site é verdadeiro. Na dúvida, não clique: abra o aplicativo oficial ou digite o endereço que você já conhece.</p>
+
+      <h3>4. Exemplos fictícios para treinar o olhar</h3>
+      <div class="grid two">
+        <article class="message fake"><p class="tag">Mensagem fictícia</p><p>“Mãe, troquei de número. Preciso de um Pix urgente, depois te explico.”</p><p><strong>Sinais:</strong> número novo, pressa e pedido de dinheiro. Confirme ligando para o número antigo.</p></article>
+        <article class="message fake"><p class="tag">Mensagem fictícia</p><p>“Banco Exemplo: sua conta será bloqueada hoje. Acesse o link e confirme sua senha.”</p><p><strong>Sinais:</strong> medo, urgência e pedido de senha. Banco não pede senha por link.</p></article>
+        <article class="message fake"><p class="tag">Mensagem fictícia</p><p>“Você foi sorteado! Para receber o prêmio, pague apenas a taxa de entrega.”</p><p><strong>Sinais:</strong> prêmio inesperado e pagamento para receber. É o truque da ganância.</p></article>
+        <article class="message fake"><p class="tag">Mensagem fictícia</p><p>“Suporte oficial: envie o código que chegou no seu celular para proteger sua conta.”</p><p><strong>Sinais:</strong> pedido de código de verificação. Nunca envie esse código para ninguém.</p></article>
+      </div>
+
+      <h3>5. Exercício: o que você faz?</h3>
+      <p>Responda às 5 situações. Ao final, confira as respostas comentadas.</p>
+      <form id="quizForm"></form>
+      <button id="checkQuizBtn" class="btn primary" type="button">Conferir respostas</button>
+      <p id="quizResult" class="result" aria-live="polite"></p>
+
+      <h3>6. Checklist antes de clicar, pagar ou responder</h3>
+      <div id="checklist" class="checklist"></div>
+
+      <h3>Critério de conclusão do Módulo 1</h3>
+      <p>Você conclui quando consegue explicar, com suas palavras, os quatro truques do golpista — pressa, medo, ganância e autoridade falsa — e acerta pelo menos 4 das 5 situações do exercício.</p>
+      <button class="btn primary complete-btn" type="button" data-complete="1">Marcar Módulo 1 como concluído</button>
+    </section>
+
+    <section id="modulos" aria-labelledby="modulos-titulo">
+      <h2 id="modulos-titulo">Os 26 módulos</h2>
+      <p>A Aula 1 já está completa acima. Os módulos seguintes mostram tema, objetivo e exercício previsto; o conteúdo completo de cada um será adicionado conforme o avanço na trilha.</p>
+      <div class="filters">
+        <label>Buscar <input id="searchInput" type="search" placeholder="Ex.: Pix, backup, Wi-Fi"></label>
+        <label>Fase
+          <select id="phaseFilter">
+            <option value="">Todas as fases</option>
+            <option value="1">Fase 1 — Não cair em golpe</option>
+            <option value="2">Fase 2 — Proteger contas e aparelhos</option>
+            <option value="3">Fase 3 — Entender como a internet funciona</option>
+            <option value="4">Fase 4 — Hacker do bem na prática</option>
+          </select>
+        </label>
+        <label>Situação
+          <select id="statusFilter">
+            <option value="">Todos</option>
+            <option value="done">Concluídos</option>
+            <option value="pending">Ainda não concluídos</option>
+          </select>
+        </label>
+      </div>
+      <p id="filterInfo" class="small" aria-live="polite"></p>
+      <div id="modulesList"></div>
+    </section>
+
+    <section class="emergency" aria-labelledby="emergencia-titulo">
+      <h2 id="emergencia-titulo">Se algo der errado</h2>
+      <ul>
+        <li><strong>Fez Pix para golpista?</strong> Ligue já para o banco pelo número oficial do cartão, peça bloqueio e tentativa de devolução, guarde comprovantes e faça boletim de ocorrência.</li>
+        <li><strong>Conta invadida?</strong> De um aparelho limpo, troque a senha, encerre sessões conectadas, confira e-mail/telefone de recuperação e ative a verificação em duas etapas.</li>
+        <li><strong>Aparelho perdido ou roubado?</strong> Bloqueie o chip com a operadora, bloqueie o aparelho à distância e troque as senhas importantes de outro aparelho.</li>
+      </ul>
+      <p>Rapidez ajuda; vergonha atrapalha. Golpe acontece com qualquer pessoa.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Curso de defesa e teste autorizado. Ritmo sugerido: cerca de 5 horas por semana, ajustável. Constância vale mais que velocidade.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
